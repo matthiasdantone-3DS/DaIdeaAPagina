@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Da Idea a Pagina</title>
+  <meta name="description" content="Trasforma una frase-idea in un piano di lavoro e in una pagina web pronta in pochi minuti.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">DaIdeaAPagina</span>
+      <span class="tag">Da idea a pagina web in pochi minuti</span>
+    </div>
+    <nav class="auth-nav" id="authNav">
+      <button id="btnShowLogin" class="btn btn-ghost">Accedi</button>
+      <button id="btnShowRegister" class="btn btn-ghost">Registrati</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Trasforma una frase-idea in un piano e in una pagina web</h1>
+      <p>Scrivi la tua idea. In pochi secondi ottieni un piano di lavoro e una pagina web pronta, con titolo, sezioni e testo già scritto.</p>
+    </section>
+
+    <section class="card">
+      <label for="ideaInput" class="label">La tua idea</label>
+      <textarea id="ideaInput" rows="4" placeholder="Es: un sito per far conoscere il mio progetto di robotica scolastica"></textarea>
+      <div class="actions">
+        <button id="btnGenerate" class="btn btn-primary">Genera piano e pagina</button>
+        <button id="btnClear" class="btn btn-ghost">Pulisci</button>
+      </div>
+      <p class="hint" id="statusMsg"></p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>Piano di lavoro</h2>
+          <button id="btnCopyPlan" class="btn btn-small">Copia</button>
+        </div>
+        <ol id="planList" class="plan-list"></ol>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Anteprima pagina</h2>
+          <div class="card-actions">
+            <button id="btnDownload" class="btn btn-small">Scarica HTML</button>
+            <button id="btnSaveProject" class="btn btn-small">Salva progetto</button>
+          </div>
+        </div>
+        <div id="preview" class="preview"></div>
+      </div>
+    </section>
+
+    <section class="card" id="projectsCard" hidden>
+      <div class="card-head">
+        <h2>I tuoi progetti salvati</h2>
+      </div>
+      <ul id="projectsList" class="projects-list"></ul>
+    </section>
+  </main>
+
+  <div id="authModal" class="modal" hidden>
+    <div class="modal-box">
+      <button id="btnCloseModal" class="modal-close" aria-label="Chiudi">&times;</button>
+      <h2 id="modalTitle">Accedi</h2>
+      <form id="authForm">
+        <label class="label">Email</label>
+        <input type="email" id="authEmail" required autocomplete="email">
+        <label class="label">Password</label>
+        <input type="password" id="authPassword" required autocomplete="current-password" minlength="6">
+        <p class="hint" id="authMsg"></p>
+        <button type="submit" class="btn btn-primary" id="authSubmit">Accedi</button>
+      </form>
+      <p class="switch-auth">Non hai un account? <a href="#" id="switchToRegister">Registrati</a></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Creato per Matthias Dantone — Istituto Tecnico Buonarroti, Trento.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
